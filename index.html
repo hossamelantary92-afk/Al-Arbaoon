@@ -1,7 +1,183 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#14243B"><title>الأربعون النووية</title><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg"><style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap');*{box-sizing:border-box}body{margin:0;background:#f7f2e8;color:#14243b;font-family:Tajawal,Arial,sans-serif;line-height:1.7}body.dark{background:#101b2c;color:#f7f2e8}header{background:#14243b;color:#f7f2e8;padding:12px 20px;position:sticky;top:0;z-index:2;border-bottom:1px solid #b99a60;display:flex;align-items:center;justify-content:space-between}button,input,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:#14243b;color:#fff}button:disabled{opacity:.4;cursor:default}a{color:inherit}main{max-width:850px;margin:auto;padding:20px 16px 50px}.hero{background:#14243b;color:#f7f2e8;text-align:center;padding:35px 20px;border-radius:22px;border:1px solid #b99a60;box-shadow:0 10px 30px #14243b22}.gold{color:#b99a60}.hero h1{font-family:Amiri,serif;font-size:42px;margin:8px 0}.hero p{margin:4px}.orn{font-size:35px;color:#b99a60}.primary{background:#b99a60;color:#14243b;font-weight:800}.panel,.item{background:#fffdf8;border:1px solid #dad2c2;border-radius:14px;padding:16px;margin:12px 0}.dark .panel,.dark .item{background:#192a40;border-color:#415168}.item{display:flex;align-items:center;gap:12px;text-decoration:none}.num{background:#eae3d4;color:#14243b;padding:8px;border-radius:9px;min-width:44px;text-align:center;font-weight:700}.item strong{flex:1}.muted{opacity:.75;font-size:.9rem}input,textarea{width:100%;background:transparent;color:inherit;border:1px solid #b99a60;border-radius:10px;padding:12px}progress{width:100%;accent-color:#b99a60;height:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}.matn{white-space:pre-line;font-family:Amiri,serif;font-size:27px;line-height:2.1;text-align:right}.matn.large{font-size:34px}.video-empty{padding:20px;background:#14243b;color:#f7f2e8;border-radius:12px;text-align:center}.video-empty a{color:#e3c78e} .matn{overflow-wrap:anywhere} iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}footer{text-align:center;font-size:13px;opacity:.7;margin:30px 0}.tag{font-size:13px;color:#796136}.dark .tag{color:#d9c28e}h2{margin-bottom:6px}button:focus-visible,a:focus-visible{outline:3px solid #b99a60;outline-offset:3px}/* V5 reading experience */ :root{color-scheme:light}body.dark{color-scheme:dark}main{max-width:900px;padding-bottom:max(40px,env(safe-area-inset-bottom))}header{padding:12px max(16px,env(safe-area-inset-right))}header button{border:1px solid #b99a6066;min-height:44px;min-width:44px}button{min-height:44px}input,textarea{font-size:16px}button:active{transform:translateY(1px)}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#29405d 0%,#14243b 70%);padding:30px 18px}.hero:before,.hero:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #b99a6038;transform:rotate(45deg);pointer-events:none}.hero:before{top:-90px;right:-45px}.hero:after{bottom:-90px;left:-45px}.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.5}.panel,.item{box-shadow:0 3px 12px #14243b08}.item{min-height:68px;transition:border-color .15s}.item:hover{border-color:#b99a60}.num{font-variant-numeric:tabular-nums;border:1px solid #b99a6044}.tag{min-width:24px;text-align:center}.matn{font-size:clamp(24px,4.8vw,29px);line-height:2.05;margin:20px 0;overflow-wrap:break-word}.matn.large{font-size:clamp(30px,6vw,36px)}.source-link{display:inline-block;margin-top:10px;text-decoration:none;border-bottom:1px solid #b99a60}.reading-tools{display:flex;gap:8px;flex-wrap:wrap}.reading-tools button{background:transparent;border:1px solid #b99a60;color:inherit}.progress-label{font-variant-numeric:tabular-nums;direction:ltr}.empty-video{padding:20px;background:#14243b;color:#f7f2e8;border-radius:12px;text-align:center}.empty-video a{display:inline-block;color:#f7f2e8;margin-top:8px}.nav-buttons button{flex:1}.nav-buttons{margin-top:16px}.dark .num{background:#293b52;color:#f7f2e8}.dark .reading-tools button{color:#f7f2e8}@media(min-width:720px){#list{display:grid;grid-template-columns:1fr 1fr;gap:10px}#list .item{margin:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}</style></head><body><header><a href="#" style="text-decoration:none;font-weight:800">◈ الأربعون النووية</a><button id="theme" aria-label="تبديل الوضع الليلي">◐</button></header><main id="app"></main><script src="data.js"></script><script>
-const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},done=new Set(read('done',[])),fav=new Set(read('fav',[]));const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));let large=read('large',false);const pad=n=>String(n).padStart(2,'0');document.body.classList.toggle('dark',read('dark',false));document.querySelector('#theme').onclick=()=>save('dark',document.body.classList.toggle('dark'));function route(){let n=Number(location.hash.slice(1));if(n>=1&&n<=42&&Number.isInteger(n))detail(n);else home();window.scrollTo(0,0)}const normalize=s=>String(s).normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا");function home(){app.innerHTML=`<section class="hero"><div class="orn">❖</div><h1>الأربعون النووية</h1><p class="gold">للإمام يحيى بن شرف النووي</p><p>قراءة · فهم · تدبّر</p><br><button class="primary" id="resume">${read('last',0)?'استكمل القراءة':'ابدأ القراءة'}</button></section><section class="panel"><div class="actions"><strong>رحلتك مع الأحاديث</strong><span class="progress-label">${done.size} / 42</span></div><progress value="${done.size}" max="42"></progress></section><h2>فهرس الأحاديث</h2><input id="search" placeholder="ابحث باسم الحديث أو رقمه أو نصه" aria-label="بحث"><p><button id="filter">عرض المفضلة</button> <button id="videoSettings">ربط الدروس</button></p><div id="list"></div><footer>نسخة V5 • المحتوى قيد التدقيق</footer>`;let only=false;function list(){const q=document.querySelector('#search').value.trim();document.querySelector('#list').innerHTML=hadiths.filter((h)=>!only||fav.has(h.id)).filter(h=>!q||normalize(h.title).includes(normalize(q))||String(h.id)===q||normalize(h.text||'').includes(normalize(q))).map(h=>`<a class="item" href="#${h.id}"><span class="num">${pad(h.id)}</span><strong>${h.title}</strong><span class="tag">${done.has(h.id)?'✓':fav.has(h.id)?'★':'‹'}</span></a>`).join('')||'<p>لا توجد نتائج.</p>'}document.querySelector('#search').oninput=list;document.querySelector('#filter').onclick=e=>{only=!only;e.target.textContent=only?'عرض الكل':'عرض المفضلة';list()};document.querySelector('#videoSettings').onclick=videoSettings;document.querySelector('#resume').onclick=()=>location.hash=read('last',1)||1;list()}
-function detail(n){const h=hadiths[n-1],video=read("videoMap",{})[n]||h.video;save('last',n);app.innerHTML=`<div class="actions"><a href="#">← فهرس الأحاديث</a><span>${pad(n)} / 42</span></div><section class="hero"><div class="gold">الحديث ${pad(n)}</div><h1>${h.title}</h1></section><section class="panel"><div class="actions"><strong>متن الحديث</strong><div class="reading-tools"><button id="size" aria-label="تغيير حجم خط الحديث">${large?"أ −":"أ +"}</button><button id="copy" aria-label="نسخ الحديث">نسخ</button></div></div>${h.text?`<p id="matn" class="matn ${large?'large':''}">${esc(h.text)}</p><p class="muted">${esc(h.reference)}</p>`:'<p>لم يُدرج النص بعد؛ يمكنك قراءة الحديث من المصدر أدناه.</p>'}<a class="source-link" target="_blank" rel="noopener" href="https://sunnah.com/nawawi40/${n}">قراءة الحديث في المصدر ↗</a></section><section class="panel"><h2>شرح الحديث</h2>${validVideo(video)?`<iframe title="شرح الحديث" loading="lazy" src="https://www.youtube-nocookie.com/embed/${video}" allowfullscreen></iframe>`:'<div class="empty-video"><strong>شرح الحديث</strong><p class="muted">الفيديو الخاص بهذا الحديث لم يُربط بعد.</p><a target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLp8AXjMJqJhpie8omKLGMFrG9fykKIsZm">قائمة الدروس الأصلية ↗</a></div>'}</section><section class="panel"><label for="notes">ملاحظاتي</label><textarea id="notes" rows="4" placeholder="اكتب ما استفدته..."></textarea></section><div class="actions"><button id="done" class="primary" ${!h.text?'disabled':''}>${done.has(n)?'✓ تمّت الدراسة':'أتممت دراسة الحديث'}</button><button id="fav">${fav.has(n)?'★ في المفضلة':'☆ المفضلة'}</button></div><p class="muted">سجّل اكتمال الدراسة بعد القراءة ومشاهدة الشرح عند توفره.</p><div class="actions nav-buttons"><button id="prev" ${n===1?'disabled':''}>السابق</button><button id="next" ${n===42?'disabled':''}>التالي</button></div>`;const notes=document.querySelector('#notes');notes.value=read('notes'+n,'');notes.oninput=()=>save('notes'+n,notes.value);document.querySelector('#size').onclick=()=>{large=!large;save('large',large);document.querySelector('#matn')?.classList.toggle('large',large);document.querySelector('#size').textContent=large?'أ −':'أ +'};document.querySelector('#copy').onclick=async()=>{const btn=document.querySelector('#copy');try{await navigator.clipboard.writeText(h.text+'\n'+h.reference+'\nhttps://sunnah.com/nawawi40/'+n);btn.textContent='تم النسخ'}catch{btn.textContent='تعذر النسخ'}};document.querySelector('#done').onclick=()=>{done.has(n)?done.delete(n):done.add(n);save('done',[...done]);document.querySelector('#done').textContent=done.has(n)?'✓ تمّت الدراسة':'أتممت دراسة الحديث'};document.querySelector('#fav').onclick=()=>{fav.has(n)?fav.delete(n):fav.add(n);save('fav',[...fav]);document.querySelector('#fav').textContent=fav.has(n)?'★ في المفضلة':'☆ المفضلة'};document.querySelector('#prev').onclick=()=>location.hash=n-1;document.querySelector('#next').onclick=()=>location.hash=n+1}function validVideo(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)}
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap');*{box-sizing:border-box}body{margin:0;background:#f7f2e8;color:#14243b;font-family:Tajawal,Arial,sans-serif;line-height:1.7}body.dark{background:#101b2c;color:#f7f2e8}header{background:#14243b;color:#f7f2e8;padding:12px 20px;position:sticky;top:0;z-index:2;border-bottom:1px solid #b99a60;display:flex;align-items:center;justify-content:space-between}button,input,textarea{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:#14243b;color:#fff}button:disabled{opacity:.4;cursor:default}a{color:inherit}main{max-width:850px;margin:auto;padding:20px 16px 50px}.hero{background:#14243b;color:#f7f2e8;text-align:center;padding:35px 20px;border-radius:22px;border:1px solid #b99a60;box-shadow:0 10px 30px #14243b22}.gold{color:#b99a60}.hero h1{font-family:Amiri,serif;font-size:42px;margin:8px 0}.hero p{margin:4px}.orn{font-size:35px;color:#b99a60}.primary{background:#b99a60;color:#14243b;font-weight:800}.panel,.item{background:#fffdf8;border:1px solid #dad2c2;border-radius:14px;padding:16px;margin:12px 0}.dark .panel,.dark .item{background:#192a40;border-color:#415168}.item{display:flex;align-items:center;gap:12px;text-decoration:none}.num{background:#eae3d4;color:#14243b;padding:8px;border-radius:9px;min-width:44px;text-align:center;font-weight:700}.item strong{flex:1}.muted{opacity:.75;font-size:.9rem}input,textarea{width:100%;background:transparent;color:inherit;border:1px solid #b99a60;border-radius:10px;padding:12px}progress{width:100%;accent-color:#b99a60;height:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}.matn{white-space:pre-line;font-family:Amiri,serif;font-size:27px;line-height:2.1;text-align:right}.matn.large{font-size:34px}.video-empty{padding:20px;background:#14243b;color:#f7f2e8;border-radius:12px;text-align:center}.video-empty a{color:#e3c78e} .matn{overflow-wrap:anywhere} iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px}footer{text-align:center;font-size:13px;opacity:.7;margin:30px 0}.tag{font-size:13px;color:#796136}.dark .tag{color:#d9c28e}h2{margin-bottom:6px}button:focus-visible,a:focus-visible{outline:3px solid #b99a60;outline-offset:3px}/* V5 reading experience */ :root{color-scheme:light}body.dark{color-scheme:dark}main{max-width:900px;padding-bottom:max(40px,env(safe-area-inset-bottom))}header{padding:12px max(16px,env(safe-area-inset-right))}header button{border:1px solid #b99a6066;min-height:44px;min-width:44px}button{min-height:44px}input,textarea{font-size:16px}button:active{transform:translateY(1px)}.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at top,#29405d 0%,#14243b 70%);padding:30px 18px}.hero:before,.hero:after{content:"";position:absolute;width:130px;height:130px;border:1px solid #b99a6038;transform:rotate(45deg);pointer-events:none}.hero:before{top:-90px;right:-45px}.hero:after{bottom:-90px;left:-45px}.hero h1{font-size:clamp(30px,7vw,44px);line-height:1.5}.panel,.item{box-shadow:0 3px 12px #14243b08}.item{min-height:68px;transition:border-color .15s}.item:hover{border-color:#b99a60}.num{font-variant-numeric:tabular-nums;border:1px solid #b99a6044}.tag{min-width:24px;text-align:center}.matn{font-size:clamp(24px,4.8vw,29px);line-height:2.05;margin:20px 0;overflow-wrap:break-word}.matn.large{font-size:clamp(30px,6vw,36px)}.source-link{display:inline-block;margin-top:10px;text-decoration:none;border-bottom:1px solid #b99a60}.reading-tools{display:flex;gap:8px;flex-wrap:wrap}.reading-tools button{background:transparent;border:1px solid #b99a60;color:inherit}.progress-label{font-variant-numeric:tabular-nums;direction:ltr}.empty-video{padding:20px;background:#14243b;color:#f7f2e8;border-radius:12px;text-align:center}.empty-video a{display:inline-block;color:#f7f2e8;margin-top:8px}.nav-buttons button{flex:1}.nav-buttons{margin-top:16px}.dark .num{background:#293b52;color:#f7f2e8}.dark .reading-tools button{color:#f7f2e8}@media(min-width:720px){#list{display:grid;grid-template-columns:1fr 1fr;gap:10px}#list .item{margin:0}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}/* Hadith reading and memorization */
+.hadith-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:.9rem}
+.hadith-header a{text-decoration:none;font-weight:700}
+.hadith-header bdi,.memory-progress bdi{font-variant-numeric:tabular-nums;white-space:nowrap}
+.hadith-hero{padding:20px 16px 18px}
+.hadith-hero h1{margin:3px 0 13px;line-height:1.35}
+.hadith-hero .gold{font-weight:700;font-size:.875rem}
+.hadith-shortcuts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;position:relative}
+.hadith-shortcuts button{padding:8px 13px}
+.memory-button{background:#dfc086;color:#14243b;font-weight:800;border:1px solid transparent}
+.memory-button[aria-pressed="true"]{background:#f7f2e8;border-color:#dfc086}
+.memory-icon{display:inline-grid;place-items:center;width:1.3em;height:1.3em;border:1px solid currentColor;border-radius:50%;margin-inline-end:5px;font-size:.8em;vertical-align:middle}
+.watch-shortcut{color:#f7f2e8;background:#ffffff0b;border:1px solid #dfc08677}
+.hadith-panel{padding:clamp(14px,3vw,23px);margin:14px 0}
+.hadith-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.hadith-panel-heading h2,.lesson-heading h2,.notes-heading{font-size:1.15rem;font-weight:800;margin:0}
+.hadith-panel .matn{font-size:clamp(23px,4.8vw,29px);line-height:1.95;margin:14px 0}
+.hadith-panel .matn.large{font-size:clamp(29px,6vw,36px)}
+.hadith-panel textarea{display:block;margin-top:8px}
+.lesson-panel{scroll-margin-top:84px}
+.lesson-heading{margin-bottom:12px}
+.lesson-heading p{font-size:.875rem;margin:2px 0 0}
+.lesson-player{position:relative;display:block;aspect-ratio:16/9;min-height:200px;overflow:hidden;isolation:isolate;border-radius:12px;background:#0c1727;color:#fffdf8}
+.lesson-player iframe,.lesson-preview{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
+.lesson-preview{padding:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#29405d,#0c1727 75%)}
+.lesson-preview img,.lesson-preview::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lesson-preview::after{content:"";background:linear-gradient(0deg,#091524de,transparent 75%)}
+.lesson-preview:focus-visible{outline-offset:-4px}
+.lesson-preview-content{z-index:1;display:grid;justify-items:center;gap:8px;font-weight:800;text-shadow:0 1px 4px #091524}
+.lesson-play-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#dfc086;color:#14243b;font-size:21px;text-shadow:none;box-shadow:0 4px 20px #0006}
+.lesson-fallback{display:inline-block;margin-top:10px;font-size:.875rem;text-underline-offset:3px}
+.lesson-empty{margin:0}
+.hadith-actions button{flex:1}
+.memory-progress + .memory-progress{margin-top:12px}
+.memory-progress .actions{align-items:center}
+.memory-progress progress{display:block;margin-top:5px}
+.memory-tag{font-weight:800;white-space:nowrap}
+@media (max-width:480px){.hadith-hero h1{font-size:clamp(27px,7.2vw,34px)}.hadith-panel .reading-tools button{padding-inline:11px}}
+</style></head><body><header><a href="#" style="text-decoration:none;font-weight:800">◈ الأربعون النووية</a><button id="theme" aria-label="تبديل الوضع الليلي">◐</button></header><main id="app"></main><script src="data.js"></script><script>
+const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},done=new Set(read('done',[])),fav=new Set(read('fav',[])),memorized=new Set(read('memorized',[]));const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));let large=read('large',false);const pad=n=>String(n).padStart(2,'0');document.body.classList.toggle('dark',read('dark',false));document.querySelector('#theme').onclick=()=>save('dark',document.body.classList.toggle('dark'));function route(){let n=Number(location.hash.slice(1));if(n>=1&&n<=42&&Number.isInteger(n))detail(n);else home();window.scrollTo(0,0)}const normalize=s=>String(s).normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا");function home(){app.innerHTML=`<section class="hero"><div class="orn">❖</div><h1>الأربعون النووية</h1><p class="gold">للإمام يحيى بن شرف النووي</p><p>قراءة · فهم · تدبّر</p><br><button class="primary" id="resume">${read('last',0)?'استكمل القراءة':'ابدأ القراءة'}</button></section><section class="panel">
+  <div class="memory-progress">
+    <div class="actions"><strong>حفظ الأحاديث</strong><bdi dir="ltr">${memorized.size} / 42</bdi></div>
+    <progress aria-label="حفظ الأحاديث" value="${memorized.size}" max="42"></progress>
+  </div>
+  <div class="memory-progress">
+    <div class="actions"><strong>دراسة الأحاديث</strong><bdi dir="ltr">${done.size} / 42</bdi></div>
+    <progress aria-label="دراسة الأحاديث" value="${done.size}" max="42"></progress>
+  </div>
+</section><h2>فهرس الأحاديث</h2><input id="search" placeholder="ابحث باسم الحديث أو رقمه أو نصه" aria-label="بحث"><p><button id="filter">عرض المفضلة</button> <button id="videoSettings">ربط الدروس</button></p><div id="list"></div><footer>متون الأحاديث قيد المراجعة</footer>`;let only=false;function list(){const q=document.querySelector('#search').value.trim();document.querySelector('#list').innerHTML=hadiths.filter((h)=>!only||fav.has(h.id)).filter(h=>!q||normalize(h.title).includes(normalize(q))||String(h.id)===q||normalize(h.text||'').includes(normalize(q))).map(h=>`<a class="item" href="#${h.id}"><span class="num">${pad(h.id)}</span><strong>${h.title}</strong>${memorized.has(h.id)?'<span class="tag memory-tag">محفوظ</span>':''}<span class="tag">${done.has(h.id)?'✓':fav.has(h.id)?'★':'‹'}</span></a>`).join('')||'<p>لا توجد نتائج.</p>'}document.querySelector('#search').oninput=list;document.querySelector('#filter').onclick=e=>{only=!only;e.target.textContent=only?'عرض الكل':'عرض المفضلة';list()};document.querySelector('#videoSettings').onclick=videoSettings;document.querySelector('#resume').onclick=()=>location.hash=read('last',1)||1;list()}
+function detail(n) {
+  const h = hadiths[n - 1];
+  const customVideo = read('videoMap', {})[n];
+  const video = validVideo(customVideo) ? customVideo : h.video;
+  const hasVideo = validVideo(video);
+  save('last', n);
+  app.innerHTML = `
+    <nav class="hadith-header" aria-label="موضع الحديث">
+      <a href="#">← فهرس الأحاديث</a>
+      <bdi dir="ltr">${pad(n)} / 42</bdi>
+    </nav>
+    <section class="hero hadith-hero">
+      <div class="gold">الحديث ${pad(n)}</div>
+      <h1>${esc(h.title)}</h1>
+      <div class="hadith-shortcuts">
+        <button id="memorized" class="memory-button" type="button" aria-label="تم حفظ الحديث" aria-pressed="false">
+          <span class="memory-icon" aria-hidden="true">✓</span>
+          <span id="memorized-label">تم حفظ الحديث</span>
+        </button>
+        ${hasVideo ? '<button id="jump-to-lesson" class="watch-shortcut" type="button">مشاهدة الشرح</button>' : ''}
+      </div>
+    </section>
+    <section class="panel hadith-panel" aria-labelledby="matn-title">
+      <div class="hadith-panel-heading">
+        <h2 id="matn-title">متن الحديث</h2>
+        <div class="reading-tools">
+          <button id="size" aria-label="تغيير حجم خط الحديث">${large ? 'أ −' : 'أ +'}</button>
+          <button id="copy" aria-label="نسخ الحديث">نسخ</button>
+        </div>
+      </div>
+      ${h.text ? `<p id="matn" class="matn ${large ? 'large' : ''}">${esc(h.text)}</p><p class="muted">${esc(h.reference)}</p>` : '<p>لم يُدرج النص بعد. يمكنك قراءة الحديث من المصدر أدناه.</p>'}
+      <a class="source-link" target="_blank" rel="noopener" href="https://sunnah.com/nawawi40/${n}">قراءة الحديث في المصدر ↗</a>
+    </section>
+    <section class="panel hadith-panel lesson-panel" id="lesson" aria-labelledby="lesson-title">
+      <div class="lesson-heading">
+        <h2 id="lesson-title" tabindex="-1">شرح الحديث</h2>
+        ${hasVideo && video === h.video ? '<p class="muted">طارق خليل · كل يوم حديث</p>' : ''}
+      </div>
+      ${hasVideo ? `
+        <div class="lesson-player" id="lesson-player">
+          <button id="play-lesson" class="lesson-preview" type="button" aria-label="تشغيل شرح الحديث">
+            <img src="https://i.ytimg.com/vi/${video}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
+            <span class="lesson-preview-content">
+              <span class="lesson-play-icon" aria-hidden="true" dir="ltr">▶</span>
+              <span>تشغيل الشرح</span>
+            </span>
+          </button>
+        </div>
+        <a class="lesson-fallback" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${video}">فتح على يوتيوب ↗</a>
+      ` : `
+        <p class="lesson-empty muted">الفيديو الخاص بهذا الحديث لم يُربط بعد.</p>
+        <a class="lesson-fallback" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLp8AXjMJqJhpie8omKLGMFrG9fykKIsZm">قائمة الدروس الأصلية ↗</a>
+      `}
+    </section>
+    <section class="panel hadith-panel">
+      <label class="notes-heading" for="notes">ملاحظاتي</label>
+      <textarea id="notes" rows="4" placeholder="اكتب ما استفدته…"></textarea>
+    </section>
+    <div class="actions hadith-actions">
+      <button id="done" class="primary" ${!h.text ? 'disabled' : ''}>${done.has(n) ? '✓ تمّت الدراسة' : 'أتممت دراسة الحديث'}</button>
+      <button id="fav">${fav.has(n) ? '★ في المفضلة' : '☆ المفضلة'}</button>
+    </div>
+    <div class="actions nav-buttons">
+      <button id="prev" ${n === 1 ? 'disabled' : ''}>السابق</button>
+      <button id="next" ${n === 42 ? 'disabled' : ''}>التالي</button>
+    </div>`;
+
+  const memoryButton = document.querySelector('#memorized');
+  const memoryLabel = document.querySelector('#memorized-label');
+  function renderMemory() {
+    const remembered = memorized.has(n);
+    memoryButton.setAttribute('aria-pressed', String(remembered));
+    memoryLabel.textContent = remembered ? 'الحديث محفوظ' : 'تم حفظ الحديث';
+  }
+  renderMemory();
+  memoryButton.onclick = () => {
+    if (!memorized.delete(n)) memorized.add(n);
+    save('memorized', [...memorized]);
+    renderMemory();
+  };
+
+  if (hasVideo) {
+    document.querySelector('#jump-to-lesson').onclick = () => {
+      document.querySelector('#lesson-title').focus({ preventScroll: true });
+      document.querySelector('#lesson').scrollIntoView({ block: 'start' });
+    };
+    document.querySelector('#play-lesson').onclick = () => {
+      const iframe = document.createElement('iframe');
+      iframe.title = 'شرح حديث ' + h.title;
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + video + '?autoplay=1&playsinline=1&rel=0&hl=ar';
+      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      document.querySelector('#lesson-player').replaceChildren(iframe);
+      iframe.focus();
+    };
+  }
+
+  const notes = document.querySelector('#notes');
+  notes.value = read('notes' + n, '');
+  notes.oninput = () => save('notes' + n, notes.value);
+  document.querySelector('#size').onclick = () => {
+    large = !large;
+    save('large', large);
+    document.querySelector('#matn')?.classList.toggle('large', large);
+    document.querySelector('#size').textContent = large ? 'أ −' : 'أ +';
+  };
+  document.querySelector('#copy').onclick = async () => {
+    const button = document.querySelector('#copy');
+    try {
+      await navigator.clipboard.writeText(h.text + '\n' + h.reference + '\nhttps://sunnah.com/nawawi40/' + n);
+      button.textContent = 'تم النسخ';
+    } catch {
+      button.textContent = 'تعذر النسخ';
+    }
+  };
+  document.querySelector('#done').onclick = () => {
+    if (!done.delete(n)) done.add(n);
+    save('done', [...done]);
+    document.querySelector('#done').textContent = done.has(n) ? '✓ تمّت الدراسة' : 'أتممت دراسة الحديث';
+  };
+  document.querySelector('#fav').onclick = () => {
+    if (!fav.delete(n)) fav.add(n);
+    save('fav', [...fav]);
+    document.querySelector('#fav').textContent = fav.has(n) ? '★ في المفضلة' : '☆ المفضلة';
+  };
+  document.querySelector('#prev').onclick = () => location.hash = n - 1;
+  document.querySelector('#next').onclick = () => location.hash = n + 1;
+}
+function validVideo(id){return typeof id==='string'&&/^[A-Za-z0-9_-]{11}$/.test(id)}
 function parseVideo(input){let x=input.trim();if(validVideo(x))return x;try{let u=new URL(x),id='';if(['youtube.com','www.youtube.com','m.youtube.com'].includes(u.hostname)){id=u.searchParams.get('v')||(/^\/(embed|shorts)\//.test(u.pathname)?u.pathname.split('/')[2]:'')}else if(u.hostname==='youtu.be')id=u.pathname.split('/')[1];return validVideo(id)?id:null}catch{return null}}
 function videoSettings(){const map=read('videoMap',{});app.innerHTML=`<a href="#" id="backSettings">عودة للفهرس</a><h2>ربط دروس الشرح</h2><p>طابق عنوان كل فيديو مع الحديث قبل حفظ الرابط. لا يُفترض ترتيب القائمة تلقائيًا.</p><a href="https://www.youtube.com/playlist?list=PLp8AXjMJqJhpie8omKLGMFrG9fykKIsZm" target="_blank" rel="noopener">فتح القائمة الأصلية ↗</a><p id="videoCount"></p><form id="videoForm">${hadiths.map(h=>`<section class="panel"><label for="v${h.id}">${pad(h.id)} — ${esc(h.title)}</label><input id="v${h.id}" placeholder="رابط فيديو يوتيوب" value="${esc(map[h.id]||h.video||'')}"></section>`).join('')}<button class="primary" type="submit">حفظ الروابط على هذا الجهاز</button><p id="videoStatus" role="status"></p></form>`;document.querySelector('#backSettings').onclick=e=>{e.preventDefault();home()};const count=()=>document.querySelector('#videoCount').textContent=Object.values(read('videoMap',{})).filter(validVideo).length+' / 42 درسًا مربوطًا محليًا';count();document.querySelector('#videoForm').onsubmit=e=>{e.preventDefault();let next={};for(const h of hadiths){const v=document.querySelector('#v'+h.id).value.trim();if(v){const id=parseVideo(v);if(!id){document.querySelector('#videoStatus').textContent='رابط غير صالح للحديث '+h.id;document.querySelector('#v'+h.id).focus();return}next[h.id]=id}}save('videoMap',next);count();document.querySelector('#videoStatus').textContent='تم حفظ الروابط محليًا.'}}
 window.addEventListener('hashchange',route);route();if('serviceWorker'in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
