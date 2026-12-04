@@ -54,9 +54,7 @@
 @media (max-width:480px){.hadith-hero h1{font-size:clamp(27px,7.2vw,34px)}}
 
 /* Home and hadith index */
-.header-tools{display:flex;align-items:center;gap:8px}
-.header-tools a,.header-tools button{display:grid;place-items:center;min-width:44px;min-height:44px;padding:0;border:1px solid #b99a6066;border-radius:10px}
-.header-tools a{color:#e3c78e}
+header #theme{display:grid;place-items:center;width:44px;height:44px;padding:0}
 .home-hero{padding:18px 16px;text-align:start}
 .home-hero h1{font-size:clamp(29px,7vw,41px);margin:0;line-height:1.38}
 .home-hero p{margin:2px 0 12px;font-size:.925rem}
@@ -99,7 +97,7 @@
 .settings-panel{max-width:560px}
 /* Reserve scroll room when a short result list sits above the mobile keyboard. */
 #list.search-results-active{min-height:calc(100vh - 110px);align-content:start}
-</style></head><body><header><a href="#" style="text-decoration:none;font-weight:800">◈ الأربعون النووية</a><div class="header-tools"><a href="#settings" aria-label="الإعدادات"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.6 2.3 2.2 1.3 2.3-.6 2 3.5-1.7 1.7v2.5l1.7 1.7-2 3.5-2.3-.6-2.2 1.3-.6 2.4h-4l-.6-2.4-2.2-1.3-2.3.6-2-3.5 1.7-1.7v-2.5L2.9 9.5l2-3.5 2.3.6 2.2-1.3L10 3Z"/><circle cx="12" cy="12" r="3"/></svg></a><button id="theme" aria-label="تبديل الوضع الليلي">◐</button></div></header><main id="app"></main><script src="data.js"></script><script>
+</style></head><body><header><a href="#" style="text-decoration:none;font-weight:800">◈ الأربعون النووية</a><button id="theme" aria-label="تبديل الوضع الليلي">◐</button></header><main id="app"></main><script src="data.js"></script><script>
 const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},done=new Set(read('done',[])),memorized=new Set(read('memorized',[]));const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const pad=n=>String(n).padStart(2,'0');document.body.classList.toggle('dark',read('dark',false));document.querySelector('#theme').onclick=()=>save('dark',document.body.classList.toggle('dark'));function route(){let n=Number(location.hash.slice(1));if(location.hash==='#settings')settings();else if(location.hash==='#video-settings')videoSettings();else if(n>=1&&n<=42&&Number.isInteger(n))detail(n);else home();window.scrollTo(0,0)}const normalize=s=>String(s).normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا");function home() {
   const last = hadiths[Number(read('last', 0)) - 1];
   app.innerHTML = `
