@@ -122,12 +122,11 @@ const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(loca
     <div class="index-filters" role="group" aria-label="تصفية الأحاديث">
       <button type="button" data-filter="all" aria-pressed="true">الكل</button>
       <button type="button" data-filter="memorized" aria-pressed="false">المحفوظ</button>
-      <button type="button" data-filter="favorites" aria-pressed="false">المفضلة</button>
     </div>
     <div id="list"></div>
     <footer>متون الأحاديث قيد المراجعة</footer>`;
 
-  const filters = { all: null, memorized, favorites: fav };
+  const filters = { all: null, memorized };
   const search = document.querySelector('#search');
   const list = document.querySelector('#list');
   const filterButtons = document.querySelectorAll('.index-filters button');
