@@ -47,7 +47,6 @@
 .hadith-attribution p{margin:4px 0 10px;white-space:pre-line;overflow-wrap:break-word}
 .lesson-fallback{display:inline-block;margin-top:10px;font-size:.875rem;text-underline-offset:3px}
 .lesson-empty{margin:0}
-.hadith-actions button{flex:1}
 .memory-progress + .memory-progress{margin-top:12px}
 .memory-progress .actions{align-items:center}
 .memory-progress progress{display:block;margin-top:5px}
@@ -93,12 +92,13 @@
 #list{display:grid;gap:6px}
 @media(min-width:720px){#list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
 .hadith-notes{min-height:76px;resize:none;overflow:hidden}
-.nav-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.nav-buttons button{display:grid;align-content:center;min-height:54px;padding:6px 10px;line-height:1.4}
+.nav-buttons{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr) minmax(0,1fr);gap:6px}
+.nav-buttons button{display:grid;align-content:center;min-height:54px;padding:6px 5px;line-height:1.4;font-size:.9rem}
+.nav-buttons .study-button{overflow-wrap:anywhere}
 .nav-hadith-title{font-size:.8rem;opacity:.8;overflow-wrap:anywhere}
 .settings-panel{max-width:560px}
 </style></head><body><header><a href="#" style="text-decoration:none;font-weight:800">◈ الأربعون النووية</a><div class="header-tools"><a href="#settings" aria-label="الإعدادات"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4l.6 2.3 2.2 1.3 2.3-.6 2 3.5-1.7 1.7v2.5l1.7 1.7-2 3.5-2.3-.6-2.2 1.3-.6 2.4h-4l-.6-2.4-2.2-1.3-2.3.6-2-3.5 1.7-1.7v-2.5L2.9 9.5l2-3.5 2.3.6 2.2-1.3L10 3Z"/><circle cx="12" cy="12" r="3"/></svg></a><button id="theme" aria-label="تبديل الوضع الليلي">◐</button></div></header><main id="app"></main><script src="data.js"></script><script>
-const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},done=new Set(read('done',[])),fav=new Set(read('fav',[])),memorized=new Set(read('memorized',[]));const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const pad=n=>String(n).padStart(2,'0');document.body.classList.toggle('dark',read('dark',false));document.querySelector('#theme').onclick=()=>save('dark',document.body.classList.toggle('dark'));function route(){let n=Number(location.hash.slice(1));if(location.hash==='#settings')settings();else if(location.hash==='#video-settings')videoSettings();else if(n>=1&&n<=42&&Number.isInteger(n))detail(n);else home();window.scrollTo(0,0)}const normalize=s=>String(s).normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا");function home() {
+const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}},done=new Set(read('done',[])),memorized=new Set(read('memorized',[]));const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));const pad=n=>String(n).padStart(2,'0');document.body.classList.toggle('dark',read('dark',false));document.querySelector('#theme').onclick=()=>save('dark',document.body.classList.toggle('dark'));function route(){let n=Number(location.hash.slice(1));if(location.hash==='#settings')settings();else if(location.hash==='#video-settings')videoSettings();else if(n>=1&&n<=42&&Number.isInteger(n))detail(n);else home();window.scrollTo(0,0)}const normalize=s=>String(s).normalize("NFKC").replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا");function home() {
   const last = hadiths[Number(read('last', 0)) - 1];
   app.innerHTML = `
     <section class="hero home-hero">
@@ -149,7 +149,6 @@ const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(loca
           <span class="item-status">
             ${memorized.has(h.id) ? '<span class="tag memory-tag">محفوظ</span>' : ''}
             ${done.has(h.id) ? '<span class="tag" role="img" aria-label="تمت الدراسة">✓</span>' : ''}
-            ${fav.has(h.id) ? '<span class="tag" role="img" aria-label="في المفضلة">★</span>' : ''}
             <span class="tag" aria-hidden="true">‹</span>
           </span>
         </a>`).join('') || '<p>لا توجد نتائج.</p>';
@@ -251,12 +250,9 @@ function detail(n) {
       <label class="notes-heading" for="notes">ملاحظاتي</label>
       <textarea id="notes" class="hadith-notes" rows="2" placeholder="اكتب ما استفدته…"></textarea>
     </section>
-    <div class="actions hadith-actions">
-      <button id="done" class="study-button" type="button" aria-label="تسجيل دراسة الحديث" aria-pressed="${done.has(n)}" ${!h.text ? 'disabled' : ''}>${done.has(n) ? '✓ تمّت الدراسة' : '+ سجّل الدراسة'}</button>
-      <button id="fav">${fav.has(n) ? '★ في المفضلة' : '☆ المفضلة'}</button>
-    </div>
-    <div class="actions nav-buttons">
+    <div class="nav-buttons">
       <button id="prev" ${n === 1 ? 'disabled' : ''}><span>السابق</span>${n > 1 ? `<span class="nav-hadith-title">${esc(hadiths[n - 2].title)}</span>` : ''}</button>
+      <button id="done" class="study-button" type="button" aria-label="تسجيل دراسة الحديث" aria-pressed="${done.has(n)}" ${!h.text ? 'disabled' : ''}>${done.has(n) ? '✓ تمّت الدراسة' : '+ سجّل الدراسة'}</button>
       <button id="next" ${n === 42 ? 'disabled' : ''}><span>التالي</span>${n < 42 ? `<span class="nav-hadith-title">${esc(hadiths[n].title)}</span>` : ''}</button>
     </div>`;
 
@@ -303,11 +299,6 @@ function detail(n) {
     save('done', [...done]);
     studyButton.setAttribute('aria-pressed', String(done.has(n)));
     studyButton.textContent = done.has(n) ? '✓ تمّت الدراسة' : '+ سجّل الدراسة';
-  };
-  document.querySelector('#fav').onclick = () => {
-    if (!fav.delete(n)) fav.add(n);
-    save('fav', [...fav]);
-    document.querySelector('#fav').textContent = fav.has(n) ? '★ في المفضلة' : '☆ المفضلة';
   };
   document.querySelector('#prev').onclick = () => location.hash = n - 1;
   document.querySelector('#next').onclick = () => location.hash = n + 1;
