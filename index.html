@@ -41,14 +41,7 @@
 .lesson-heading{margin-bottom:12px}
 .lesson-heading p{font-size:.875rem;margin:2px 0 0}
 .lesson-player{position:relative;display:block;width:100%;aspect-ratio:16/9;min-height:200px;overflow:hidden;isolation:isolate;border-radius:12px;background:#0c1727;color:#fffdf8}
-.lesson-player iframe,.lesson-preview{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
-.lesson-preview{padding:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#29405d,#0c1727 75%)}
-.lesson-preview img,.lesson-preview::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lesson-preview::after{content:"";background:linear-gradient(0deg,#09152475,transparent 75%)}
-.lesson-play-icon{z-index:1;display:grid;place-items:center;width:clamp(54px,14vw,68px);aspect-ratio:1;border:1px solid #f7e7be;border-radius:50%;background:linear-gradient(155deg,#f2d5a0,#c49a56);color:#15243a;box-shadow:0 0 0 5px #14243b78,0 8px 24px #09152480;transition:transform .18s ease}
-.lesson-play-icon::before{content:"";width:19px;height:23px;margin-left:3px;background:currentColor;clip-path:polygon(8% 0,100% 50%,8% 100%)}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.lesson-preview:hover .lesson-play-icon{transform:scale(1.08)}}
-.lesson-preview:focus-visible{outline-offset:-4px}
+.lesson-player iframe{display:block;width:100%;height:100%;border:0;position:absolute;inset:0}
 .hadith-attribution{margin:8px 0 0;padding-top:6px;border-top:1px solid #b99a6044;font-size:.9rem}
 .hadith-attribution summary{cursor:pointer;min-height:44px;padding-block:9px;font-weight:700}
 .hadith-attribution p{margin:4px 0 10px;white-space:pre-line;overflow-wrap:break-word}
@@ -68,8 +61,16 @@
 .home-hero{padding:18px 16px;text-align:start}
 .home-hero h1{font-size:clamp(29px,7vw,41px);margin:0;line-height:1.38}
 .home-hero p{margin:2px 0 12px;font-size:.925rem}
-.home-hero .resume-button{display:flex;align-items:center;gap:9px;max-width:100%;padding:7px 12px;text-align:start}
-.resume-title{font-size:.875rem;font-weight:700}
+.home-hero .resume-button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:8px 12px;text-align:start;text-decoration:none;border:1px solid #dfc08678;border-radius:11px;background:#ffffff10;color:#f7f2e8}
+.resume-copy{display:grid;min-width:0;gap:1px}
+.resume-label{font-size:.8rem;color:#e3c78e;font-weight:700}
+.resume-title{font-size:1rem;font-weight:800;overflow-wrap:anywhere}
+.resume-arrow{flex:none;color:#e3c78e;font-size:1.25rem}
+.study-button{background:#fffdf8;color:#14243b;border:1px solid #b99a6075;font-weight:800}
+.dark .study-button{background:#192a40;color:#f7f2e8}
+.study-button[aria-pressed="true"]{background:#dfc086;color:#14243b;border-color:#dfc086}
+.nav-buttons #prev:not(:disabled){background:transparent;color:inherit;border:1px solid #b99a6075}
+.nav-buttons button:disabled{background:transparent;color:inherit;border:1px solid #b99a6044;opacity:.55}
 .home-progress{padding:0;overflow:hidden}
 .home-progress .memory-progress{margin:0;padding:10px 14px}
 .home-progress .memory-progress + .memory-progress{border-top:1px solid #b99a6044}
@@ -103,9 +104,13 @@ const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(loca
     <section class="hero home-hero">
       <h1>الأربعون النووية</h1>
       <p class="gold">للإمام يحيى بن شرف النووي</p>
-      <button class="primary resume-button" id="resume">
-        ${last ? `استكمل القراءة<span class="resume-title">· ${esc(last.title)}</span>` : 'ابدأ القراءة'}
-      </button>
+      <a class="resume-button" href="#${last?.id || 1}">
+        <span class="resume-copy">
+          <span class="resume-label">${last ? 'آخر حديث فتحته' : 'ابدأ بالحديث الأول'}</span>
+          <span class="resume-title"><bdi dir="ltr">${pad(last?.id || 1)}</bdi> · ${esc((last || hadiths[0]).title)}</span>
+        </span>
+        <span class="resume-arrow" aria-hidden="true">←</span>
+      </a>
     </section>
     <section class="panel home-progress" aria-label="تقدّمك">
       <div class="memory-progress">
@@ -157,7 +162,6 @@ const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(loca
       renderList();
     };
   }
-  document.querySelector('#resume').onclick = () => location.hash = last?.id || 1;
   renderList();
 }
 
@@ -236,10 +240,7 @@ function detail(n) {
       </div>
       ${hasVideo ? `
         <div class="lesson-player" id="lesson-player">
-          <button id="play-lesson" class="lesson-preview" type="button" aria-label="تشغيل شرح الحديث">
-            <img src="https://i.ytimg.com/vi/${video}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-            <span class="lesson-play-icon" aria-hidden="true"></span>
-          </button>
+          <iframe title="شرح حديث ${esc(h.title)}" src="https://www.youtube-nocookie.com/embed/${video}?playsinline=1&amp;rel=0&amp;hl=ar" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
       ` : `
         <p class="lesson-empty muted">الفيديو الخاص بهذا الحديث لم يُربط بعد.</p>
@@ -251,7 +252,7 @@ function detail(n) {
       <textarea id="notes" class="hadith-notes" rows="2" placeholder="اكتب ما استفدته…"></textarea>
     </section>
     <div class="actions hadith-actions">
-      <button id="done" class="primary" ${!h.text ? 'disabled' : ''}>${done.has(n) ? '✓ تمّت الدراسة' : 'أتممت دراسة الحديث'}</button>
+      <button id="done" class="study-button" type="button" aria-label="تسجيل دراسة الحديث" aria-pressed="${done.has(n)}" ${!h.text ? 'disabled' : ''}>${done.has(n) ? '✓ تمّت الدراسة' : '+ سجّل الدراسة'}</button>
       <button id="fav">${fav.has(n) ? '★ في المفضلة' : '☆ المفضلة'}</button>
     </div>
     <div class="actions nav-buttons">
@@ -278,16 +279,6 @@ function detail(n) {
       document.querySelector('#lesson-title').focus({ preventScroll: true });
       document.querySelector('#lesson').scrollIntoView({ block: 'start' });
     };
-    document.querySelector('#play-lesson').onclick = () => {
-      const iframe = document.createElement('iframe');
-      iframe.title = 'شرح حديث ' + h.title;
-      iframe.src = 'https://www.youtube-nocookie.com/embed/' + video + '?autoplay=1&playsinline=1&rel=0&hl=ar';
-      iframe.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
-      document.querySelector('#lesson-player').replaceChildren(iframe);
-      iframe.focus();
-    };
   }
 
   const notes = document.querySelector('#notes');
@@ -306,10 +297,12 @@ function detail(n) {
       label.textContent = 'تعذر النسخ';
     }
   };
-  document.querySelector('#done').onclick = () => {
+  const studyButton = document.querySelector('#done');
+  studyButton.onclick = () => {
     if (!done.delete(n)) done.add(n);
     save('done', [...done]);
-    document.querySelector('#done').textContent = done.has(n) ? '✓ تمّت الدراسة' : 'أتممت دراسة الحديث';
+    studyButton.setAttribute('aria-pressed', String(done.has(n)));
+    studyButton.textContent = done.has(n) ? '✓ تمّت الدراسة' : '+ سجّل الدراسة';
   };
   document.querySelector('#fav').onclick = () => {
     if (!fav.delete(n)) fav.add(n);
