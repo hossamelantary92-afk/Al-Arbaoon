@@ -62,7 +62,8 @@ header #theme{display:grid;place-items:center;width:44px;height:44px;padding:0}
 .resume-copy{display:grid;min-width:0;gap:1px}
 .resume-label{font-size:.8rem;color:#e3c78e;font-weight:700}
 .resume-title{font-size:1rem;font-weight:800;overflow-wrap:anywhere}
-.resume-arrow{flex:none;color:#e3c78e;font-size:1.25rem}
+.resume-arrow{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid #dfc08662;border-radius:50%;background:#dfc08617;color:#e3c78e}
+.resume-arrow svg{display:block}
 .study-button{background:#fffdf8;color:#14243b;border:1px solid #b99a6075;font-weight:800}
 .dark .study-button{background:#192a40;color:#f7f2e8}
 .study-button[aria-pressed="true"]{background:#dfc086;color:#14243b;border-color:#dfc086}
@@ -127,7 +128,9 @@ const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(loca
           <span class="resume-label">${last ? 'آخر حديث فتحته' : 'ابدأ بالحديث الأول'}</span>
           <span class="resume-title"><bdi dir="ltr">${pad(last?.id || 1)}</bdi> · ${esc((last || hadiths[0]).title)}</span>
         </span>
-        <span class="resume-arrow" aria-hidden="true">←</span>
+        <span class="resume-arrow" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+        </span>
       </a>
     </section>
     <section class="panel home-progress" aria-label="تقدّمك">
