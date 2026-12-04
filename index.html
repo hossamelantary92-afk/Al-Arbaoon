@@ -261,7 +261,7 @@ function detail(n) {
       </div>
       ${hasVideo ? `
         <div class="lesson-player" id="lesson-player">
-          <iframe title="شرح حديث ${esc(h.title)}" src="https://www.youtube-nocookie.com/embed/${video}?playsinline=1&amp;rel=0&amp;hl=ar" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <iframe title="شرح حديث ${esc(h.title)}" src="https://www.youtube-nocookie.com/embed/${video}?playsinline=1&amp;rel=0&amp;hl=ar" loading="eager" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
       ` : `
         <p class="lesson-empty muted">الفيديو الخاص بهذا الحديث لم يُربط بعد.</p>
