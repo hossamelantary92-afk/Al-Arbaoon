@@ -131,7 +131,7 @@ const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(loca
       <button type="button" data-filter="memorized" aria-pressed="false">المحفوظ</button>
     </div>
     <div id="list"></div>
-    <footer>متون الأحاديث قيد المراجعة</footer>`;
+    <footer>الأربعون النووية · 42 حديثًا</footer>`;
 
   const filters = { all: null, memorized };
   const search = document.querySelector('#search');
@@ -209,8 +209,7 @@ function splitHadithText(text) {
 }
 function renderMatn(text) {
   const quote = text.indexOf('"');
-  // Hadith 16 starts its dialogue without an opening quotation mark.
-  const boundary = quote >= 0 && quote < text.length - 2 ? quote : text.indexOf('أَوْصِنِي.');
+  const boundary = quote >= 0 && quote < text.length - 2 ? quote : -1;
   const introduction = boundary > 0 ? text.slice(0, boundary).trim() : '';
   const passage = introduction ? text.slice(boundary) : text;
   const introMarkup = introduction ? '<p class="matn-intro">' + esc(introduction) + '</p>' : '';
@@ -252,6 +251,7 @@ function detail(n) {
         <summary>التخريج</summary>
         ${h.reference ? `<p>${esc(h.reference)}</p>` : ''}
         ${attribution ? `<p>${esc(attribution)}</p>` : ''}
+        ${h.reviewNote ? `<p class="muted">${esc(h.reviewNote)}</p>` : ''}
       </details>` : ''}
     </section>
     <section class="panel hadith-panel lesson-panel" id="lesson" aria-labelledby="lesson-title">
