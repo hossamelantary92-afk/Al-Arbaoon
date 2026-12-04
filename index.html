@@ -25,10 +25,14 @@
 .lesson-player iframe,.lesson-preview{position:absolute;inset:0;width:100%;height:100%;border:0;border-radius:0}
 .lesson-preview{padding:0;display:grid;place-items:center;background:radial-gradient(ellipse at center,#29405d,#0c1727 75%)}
 .lesson-preview img,.lesson-preview::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.lesson-preview::after{content:"";background:linear-gradient(0deg,#091524de,transparent 75%)}
+.lesson-preview::after{content:"";background:linear-gradient(0deg,#09152475,transparent 75%)}
+.lesson-play-icon{z-index:1;display:grid;place-items:center;width:clamp(54px,14vw,68px);aspect-ratio:1;border:1px solid #f7e7be;border-radius:50%;background:linear-gradient(155deg,#f2d5a0,#c49a56);color:#15243a;box-shadow:0 0 0 5px #14243b78,0 8px 24px #09152480;transition:transform .18s ease}
+.lesson-play-icon::before{content:"";width:19px;height:23px;margin-left:3px;background:currentColor;clip-path:polygon(8% 0,100% 50%,8% 100%)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.lesson-preview:hover .lesson-play-icon{transform:scale(1.08)}}
 .lesson-preview:focus-visible{outline-offset:-4px}
-.lesson-preview-content{z-index:1;display:grid;justify-items:center;gap:8px;font-weight:800;text-shadow:0 1px 4px #091524}
-.lesson-play-icon{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:#dfc086;color:#14243b;font-size:21px;text-shadow:none;box-shadow:0 4px 20px #0006}
+.hadith-attribution{margin:8px 0 0;padding-top:6px;border-top:1px solid #b99a6044;font-size:.9rem}
+.hadith-attribution summary{cursor:pointer;min-height:44px;padding-block:9px;font-weight:700}
+.hadith-attribution p{margin:4px 0 10px;white-space:pre-line;overflow-wrap:break-word}
 .lesson-fallback{display:inline-block;margin-top:10px;font-size:.875rem;text-underline-offset:3px}
 .lesson-empty{margin:0}
 .hadith-actions button{flex:1}
@@ -48,11 +52,24 @@ const app=document.querySelector('#app'),read=(k,d)=>{try{return JSON.parse(loca
     <progress aria-label="دراسة الأحاديث" value="${done.size}" max="42"></progress>
   </div>
 </section><h2>فهرس الأحاديث</h2><input id="search" placeholder="ابحث باسم الحديث أو رقمه أو نصه" aria-label="بحث"><p><button id="filter">عرض المفضلة</button> <button id="videoSettings">ربط الدروس</button></p><div id="list"></div><footer>متون الأحاديث قيد المراجعة</footer>`;let only=false;function list(){const q=document.querySelector('#search').value.trim();document.querySelector('#list').innerHTML=hadiths.filter((h)=>!only||fav.has(h.id)).filter(h=>!q||normalize(h.title).includes(normalize(q))||String(h.id)===q||normalize(h.text||'').includes(normalize(q))).map(h=>`<a class="item" href="#${h.id}"><span class="num">${pad(h.id)}</span><strong>${h.title}</strong>${memorized.has(h.id)?'<span class="tag memory-tag">محفوظ</span>':''}<span class="tag">${done.has(h.id)?'✓':fav.has(h.id)?'★':'‹'}</span></a>`).join('')||'<p>لا توجد نتائج.</p>'}document.querySelector('#search').oninput=list;document.querySelector('#filter').onclick=e=>{only=!only;e.target.textContent=only?'عرض الكل':'عرض المفضلة';list()};document.querySelector('#videoSettings').onclick=videoSettings;document.querySelector('#resume').onclick=()=>location.hash=read('last',1)||1;list()}
+function splitHadithText(text) {
+  const trailingNote = /\n[ \t]*(?:رَوَاهُ|حَدِيثٌ حَسَنٌ|حديث حسن)[\s\S]*$/u;
+  const inlineNote = /([.!؟])[ \t]+(رَوَاهُ[^\n]*)/u;
+  const trailing = text.match(trailingNote);
+  const matn = trailing ? text.slice(0, trailing.index) : text;
+  const inline = matn.match(inlineNote);
+  // A source note can sit before a second wording, which belongs in the matn.
+  return {
+    matn: matn.replace(inlineNote, '$1').trimEnd(),
+    attribution: [inline?.[2], trailing?.[0].trim()].filter(Boolean).join('\n')
+  };
+}
 function detail(n) {
   const h = hadiths[n - 1];
   const customVideo = read('videoMap', {})[n];
   const video = validVideo(customVideo) ? customVideo : h.video;
   const hasVideo = validVideo(video);
+  const { matn, attribution } = splitHadithText(h.text || '');
   save('last', n);
   app.innerHTML = `
     <nav class="hadith-header" aria-label="موضع الحديث">
@@ -78,7 +95,12 @@ function detail(n) {
           <button id="copy" aria-label="نسخ الحديث">نسخ</button>
         </div>
       </div>
-      ${h.text ? `<p id="matn" class="matn ${large ? 'large' : ''}">${esc(h.text)}</p><p class="muted">${esc(h.reference)}</p>` : '<p>لم يُدرج النص بعد. يمكنك قراءة الحديث من المصدر أدناه.</p>'}
+      ${matn ? `<p id="matn" class="matn ${large ? 'large' : ''}">${esc(matn)}</p>` : '<p>لم يُدرج النص بعد. يمكنك قراءة الحديث من المصدر أدناه.</p>'}
+      ${h.reference || attribution ? `<details class="hadith-attribution">
+        <summary>التخريج</summary>
+        ${h.reference ? `<p>${esc(h.reference)}</p>` : ''}
+        ${attribution ? `<p>${esc(attribution)}</p>` : ''}
+      </details>` : ''}
       <a class="source-link" target="_blank" rel="noopener" href="https://sunnah.com/nawawi40/${n}">قراءة الحديث في المصدر ↗</a>
     </section>
     <section class="panel hadith-panel lesson-panel" id="lesson" aria-labelledby="lesson-title">
@@ -90,10 +112,7 @@ function detail(n) {
         <div class="lesson-player" id="lesson-player">
           <button id="play-lesson" class="lesson-preview" type="button" aria-label="تشغيل شرح الحديث">
             <img src="https://i.ytimg.com/vi/${video}/hqdefault.jpg" alt="" loading="lazy" decoding="async">
-            <span class="lesson-preview-content">
-              <span class="lesson-play-icon" aria-hidden="true" dir="ltr">▶</span>
-              <span>تشغيل الشرح</span>
-            </span>
+            <span class="lesson-play-icon" aria-hidden="true"></span>
           </button>
         </div>
         <a class="lesson-fallback" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=${video}">فتح على يوتيوب ↗</a>
